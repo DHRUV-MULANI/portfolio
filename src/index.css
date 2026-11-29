@@ -3423,6 +3423,17 @@ body {
     gap: 36px;
   }
 
+  /* Banner fits the width instead of zooming into a cropped vertical strip */
+  .hero-banner-backdrop {
+    background-size: cover, 100% auto;
+    background-position: center, top center;
+    opacity: 0.45;
+  }
+
+  .hero-banner-veil {
+    background: linear-gradient(180deg, rgba(8, 10, 16, 0.7) 0%, rgba(8, 10, 16, 0.92) 50%, var(--bg-deep) 100%);
+  }
+
   .hero-visual-frame {
     height: 380px;
     max-width: 600px;
@@ -3513,6 +3524,46 @@ body {
 
   .hero-display-title {
     font-size: 2.75rem;
+  }
+
+  .hero-welcome-badge {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    padding: 5px 9px;
+  }
+
+  .hero-identity-line {
+    font-size: 0.95rem;
+    gap: 6px;
+  }
+
+  .identity-sep {
+    display: none;
+  }
+
+  .hero-fullname-line {
+    font-size: 10px;
+  }
+
+  .hero-role-chips {
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .hero-role-chip {
+    font-size: 9px;
+    padding: 5px 8px;
+  }
+
+  .hero-portrait-card {
+    width: 92px;
+    right: 10px;
+    bottom: 10px;
+    padding: 4px;
+  }
+
+  .hero-portrait-card span {
+    font-size: 7px;
   }
 
   .hero-action-row {
