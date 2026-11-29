@@ -424,10 +424,6 @@ body {
   background-repeat: no-repeat;
   opacity: 0.9;
   filter: saturate(1.25);
-  /* Fade the banner out before the right column so the 3D core never sits
-     on top of the portrait inside the banner on laptop screens. */
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 36%, transparent 60%);
-  mask-image: linear-gradient(90deg, #000 0%, #000 36%, transparent 60%);
   pointer-events: none;
 }
 
@@ -545,10 +541,32 @@ body {
 
 .hero-main-layout {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1fr;
   align-items: center;
   gap: 40px;
   width: 100%;
+}
+
+.hero-editorial-content {
+  max-width: 780px;
+}
+
+/* ============================================================
+   CRYPTOGRAPHIC CORE (MOVED OUT OF THE HERO)
+   ============================================================ */
+.crypto-core-section {
+  padding-top: 40px;
+  padding-bottom: 90px;
+}
+
+.crypto-core-section .section-title-row {
+  margin-top: 8px;
+}
+
+.crypto-core-frame {
+  margin-top: 36px;
+  max-width: 900px;
+  height: 460px;
 }
 
 .hero-editorial-content {
@@ -3393,14 +3411,11 @@ body {
     gap: 36px;
   }
 
-  /* Banner fits the width instead of zooming into a cropped vertical strip.
-     No side mask here — the 3D frame stacks below the text at this width. */
+  /* Banner fits the width instead of zooming into a cropped vertical strip */
   .hero-banner-backdrop {
     background-size: cover, 100% auto;
     background-position: center, top center;
     opacity: 0.8;
-    -webkit-mask-image: none;
-    mask-image: none;
   }
 
   .hero-banner-veil {
