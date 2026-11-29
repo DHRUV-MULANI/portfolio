@@ -29,8 +29,8 @@ export default function AboutSection() {
 
               <div className="dossier-image-wrap">
                 <img
-                  src="/profile.jpg"
-                  alt="Dhruv Mulani — Cybersecurity Researcher"
+                  src="/me.png"
+                  alt="Dhruv Mulani — passport-size portrait"
                   className="dossier-image"
                   loading="lazy"
                   width="360"

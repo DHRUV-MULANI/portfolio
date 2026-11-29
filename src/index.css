@@ -398,6 +398,29 @@ body {
 }
 
 /* ============================================================
+   IDENTITY BANNER (USER-SUPPLIED IMAGE)
+   ============================================================ */
+.identity-banner-section {
+  padding-top: 88px;
+  padding-bottom: 8px;
+}
+
+.identity-banner-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-solid);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 640px) {
+  .identity-banner-section {
+    padding-top: 76px;
+  }
+}
+
+/* ============================================================
    HERO SECTION (BALANCED, CLEAN & PROFESSIONAL)
    ============================================================ */
 .hero-editorial {

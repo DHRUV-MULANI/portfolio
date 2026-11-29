@@ -28,6 +28,19 @@ export default function App() {
       <Navbar />
 
       <main id="main-content">
+        {/* Identity banner supplied by Dhruv (dark purple cybersecurity design) */}
+        <section className="identity-banner-section" aria-label="Portfolio identity banner">
+          <div className="container">
+            <img
+              src="/portfolio-banner.png"
+              alt="Dark purple cybersecurity portfolio banner featuring Dhruv Mulani"
+              className="identity-banner-image"
+              width="1672"
+              height="941"
+            />
+          </div>
+        </section>
+
         {/* 01. Hero with 3D Security Artifact & Editorial Layout */}
         <HeroSection />
 

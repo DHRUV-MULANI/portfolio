@@ -51,6 +51,8 @@ npm run build
    - `index.html`
    - `Dhruv_Mulani_Resume.pdf`
    - `profile.jpg`
+   - `portfolio-banner.png`
+   - `me.png`
    - `favicon.svg`
    - `robots.txt`
    - `sitemap.xml`
