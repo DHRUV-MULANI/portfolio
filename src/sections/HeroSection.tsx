@@ -180,12 +180,6 @@ export default function HeroSection() {
                   <HeroScene />
                 </Suspense>
               </div>
-
-              {/* Passport-size portrait from me.png */}
-              <div className="hero-portrait-card">
-                <img src="/me.png" alt="Dhruvkumar Rameshbhai Mulani" />
-                <span>Dhruvkumar Rameshbhai Mulani</span>
-              </div>
             </div>
           </div>
         </div>
