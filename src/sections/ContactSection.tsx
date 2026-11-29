@@ -11,6 +11,7 @@ import {
   Loader2,
   Terminal,
   Clock,
+  Phone,
 } from 'lucide-react'
 import { personal, contactConfig } from '../data/portfolio'
 import Reveal from '../components/Reveal'
@@ -185,6 +186,24 @@ export default function ContactSection() {
                     )}
                   </div>
                 </button>
+
+                {/* Phone card */}
+                <a
+                  href={`tel:${personal.phone.replace(/[^+\d]/g, '')}`}
+                  className="contact-touchpoint-card"
+                  aria-label={`Call ${personal.phone}`}
+                >
+                  <div className="touchpoint-icon-box">
+                    <Phone size={18} />
+                  </div>
+                  <div className="touchpoint-body">
+                    <span className="touchpoint-label">DIRECT PHONE (CLICK TO CALL)</span>
+                    <span className="touchpoint-val">{personal.phone}</span>
+                  </div>
+                  <div className="touchpoint-action-state">
+                    <span className="action-tag">CALL</span>
+                  </div>
+                </a>
 
                 {/* Response SLA / Security Protocol Card */}
                 <div className="contact-touchpoint-card static">

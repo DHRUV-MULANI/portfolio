@@ -1977,6 +1977,44 @@ body {
   border-radius: var(--radius-xs);
 }
 
+.project-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.project-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  color: var(--accent-radar);
+  background: var(--accent-radar-dim);
+  border: 1px solid rgba(0, 245, 155, 0.25);
+  border-radius: var(--radius-xs);
+  padding: 6px 10px;
+  transition: all var(--dur-fast) ease;
+}
+
+.project-link-btn:hover {
+  border-color: var(--accent-radar);
+  transform: translateY(-1px);
+}
+
+.project-link-btn.live {
+  color: var(--accent-amber);
+  background: transparent;
+  border-color: rgba(255, 176, 32, 0.3);
+}
+
+.project-link-btn.live:hover {
+  border-color: var(--accent-amber);
+}
+
 /* Mock Terminal in Project */
 .mock-terminal-window {
   background: #040508;

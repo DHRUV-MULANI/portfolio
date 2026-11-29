@@ -97,8 +97,8 @@ export default function Navbar() {
           {/* Right Action Buttons */}
           <div className="navbar-right-actions">
             <a
-              href="/Dhruv_Mulani.pdf"
-              download="Dhruv_Mulani.pdf"
+              href="/Dhruv_Mulani_Resume.pdf"
+              download="Dhruv_Mulani_Resume.pdf"
               className="btn btn-editorial-nav-resume"
               aria-label="Direct Download Dhruv Mulani Resume PDF"
             >
@@ -185,8 +185,8 @@ export default function Navbar() {
 
             <div className="drawer-footer-actions">
               <a
-                href="/Dhruv_Mulani.pdf"
-                download="Dhruv_Mulani.pdf"
+                href="/Dhruv_Mulani_Resume.pdf"
+                download="Dhruv_Mulani_Resume.pdf"
                 className="btn btn-editorial-primary"
                 style={{ width: '100%', justifyContent: 'center' }}
                 onClick={() => setMobileOpen(false)}

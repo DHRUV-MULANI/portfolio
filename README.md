@@ -1,6 +1,6 @@
 # Dhruv Mulani — Cybersecurity Portfolio Website
 
-A bespoke, production-ready personal portfolio website for **Dhruv Mulani**, a cybersecurity practitioner specializing in vulnerability research, bug bounty, penetration testing (VAPT), security automation, and AI-assisted security tooling.
+A bespoke, production-ready personal portfolio website for **Dhruv Mulani**, a final-year Computer Engineering student focused on VAPT, bug bounty, CTFs, web and API security testing, and Python security automation.
 
 Built with **React 18 + Vite + TypeScript + Three.js (@react-three/fiber) + Framer Motion + Vanilla CSS**.
 
@@ -49,7 +49,7 @@ npm run build
 4. Upload all contents inside the `dist/` directory into `public_html/`:
    - `assets/` folder
    - `index.html`
-   - `Dhruv_Mulani.pdf`
+   - `Dhruv_Mulani_Resume.pdf`
    - `profile.jpg`
    - `favicon.svg`
    - `robots.txt`

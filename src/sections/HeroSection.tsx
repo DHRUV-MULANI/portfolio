@@ -62,7 +62,7 @@ export default function HeroSection() {
                 I hack systems to <em>secure them.</em>
               </div>
               <p className="statement-body">
-                Exploring how software architectures and access controls fail in the wild — specializing in <strong>vulnerability research</strong>, <strong>penetration testing (VAPT)</strong>, and <strong>AI-assisted security automation</strong>.
+                Final-year Computer Engineering student at IITRAM specializing in <strong>vulnerability research</strong>, <strong>penetration testing (VAPT)</strong>, <strong>bug bounty</strong>, and <strong>Python security automation</strong>.
               </p>
             </motion.div>
 

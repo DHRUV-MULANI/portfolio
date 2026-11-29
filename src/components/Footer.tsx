@@ -88,6 +88,12 @@ export default function Footer() {
                 {personal.email}
               </a>
             </div>
+            <div className="footer-contact-direct">
+              <span className="direct-label">PHONE:</span>
+              <a href={`tel:${personal.phone.replace(/[^+\d]/g, '')}`} className="direct-email">
+                {personal.phone}
+              </a>
+            </div>
 
             <button
               onClick={scrollToTop}

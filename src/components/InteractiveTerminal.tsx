@@ -10,9 +10,10 @@ interface HistoryEntry {
 const COMMAND_HELP = [
   { cmd: 'whoami', desc: 'Display researcher profile & clearance' },
   { cmd: 'skills', desc: 'Offensive toolchains, protocols & languages' },
+  { cmd: 'projects', desc: 'CryptaVault, LOGify & OOB Tunnels' },
   { cmd: 'ctf', desc: 'Zero Trace, KPMG CTF ranks & published writeups' },
   { cmd: 'cve', desc: 'Disclosed vulnerabilities & Bug Bounty findings' },
-  { cmd: 'exp', desc: 'Internship history & field operational tenure' },
+  { cmd: 'exp', desc: 'Three security roles & field tenure' },
   { cmd: 'thm', desc: 'TryHackMe metrics & global standing' },
   { cmd: 'contact', desc: 'Direct encrypted communication channels' },
   { cmd: 'clear', desc: 'Flush terminal buffer' },
@@ -106,10 +107,10 @@ export default function InteractiveTerminal() {
               MOTTO: "I hack systems to secure them."
             </div>
             <div className="term-line">
-              FOCUS: Offensive Security, VAPT, Bug Bounty, AI Security Tooling
+              FOCUS: VAPT, Web &amp; API Security, Bug Bounty, CTFs, Python Automation
             </div>
             <div className="term-line text-muted">
-              LOCATION: Ahmedabad, Gujarat, India // OPEN TO SECURITY ROLES
+              LOCATION: Ahmedabad, Gujarat, India // FINAL YEAR @ IITRAM, GRADUATING 2027
             </div>
           </div>
         )
@@ -120,16 +121,39 @@ export default function InteractiveTerminal() {
           <div className="term-output-block">
             <div className="term-subheading">ARSENAL & RECON TOOLS:</div>
             <div className="term-line">
-              <span className="term-tag">OFFENSIVE:</span> Burp Suite Pro, Metasploit, Nmap, SQLMap, Nessus, Wireshark, OWASP ZAP
+              <span className="term-tag">SECURITY:</span> VAPT, Web &amp; API Testing, OWASP Testing, Bug Bounty, Red Teaming, OSINT, IMINT, Windows Forensics, CTFs
             </div>
             <div className="term-line">
-              <span className="term-tag">FORENSICS:</span> Belkasoft Windows Forensics, Memory Dumping, Autopsy, Volatility
+              <span className="term-tag">TOOLS:</span> Burp Suite, Nmap, Metasploit, SQLMap, Nessus, Wireshark, Linux, Git, Docker
             </div>
             <div className="term-line">
-              <span className="term-tag">AUTOMATION:</span> Python (Custom Scanners), Bash, Docker, Git, Linux Hardening
+              <span className="term-tag">AUTOMATION:</span> Python security tools &amp; scripting
             </div>
             <div className="term-line">
-              <span className="term-tag">LANGUAGES:</span> C, C++, Python, JavaScript, HTML, CSS, Shell
+              <span className="term-tag">LANGUAGES:</span> Python, C, C++, JavaScript, HTML/CSS
+            </div>
+          </div>
+        )
+        break
+
+      case 'projects':
+        resultNode = (
+          <div className="term-output-block">
+            <div className="term-subheading">SELECTED PROJECTS:</div>
+            <div className="term-line">
+              01 <span className="term-highlight">CryptaVault</span> — client-side encrypted storage, chunked AES-256-GCM, zero-knowledge web + mobile.
+              <br />
+              <span className="text-muted">└ React · FastAPI · Python · Flutter · github.com/DHRUV-MULANI/CryptaVault</span>
+            </div>
+            <div className="term-line">
+              02 <span className="term-highlight">LOGify</span> — log management platform pairing a CLI agent with a cloud dashboard.
+              <br />
+              <span className="text-muted">└ CLI Agent · Cloud Dashboard · github.com/DHRUV-MULANI/LOGify</span>
+            </div>
+            <div className="term-line">
+              03 <span className="term-highlight">OOB Tunnels</span> — Cloudflare Tunnel + ngrok TCP callbacks with DNS sync and systemd.
+              <br />
+              <span className="text-muted">└ Cloudflare · ngrok · systemd · github.com/DHRUV-MULANI/oob-tunnels</span>
             </div>
           </div>
         )
@@ -164,24 +188,24 @@ export default function InteractiveTerminal() {
           <div className="term-output-block">
             <div className="term-subheading">OPERATIONAL TRACK RECORD (FIELD EXPERIENCE):</div>
             <div className="term-line">
-              <span className="term-highlight">01. Cyber Octet</span> (Nov 2025 – Nov 2026 · <span className="term-highlight">1 Year</span>) — Cybersecurity Intern [VAPT]
+              <span className="term-highlight">01. Cyber Octet</span> (Nov 2025 – Nov 2026 · <span className="term-highlight">1 Year</span>) — VAPT Intern
               <br />
               <span className="text-muted">
-                └ Performing systematic web application penetration testing &amp; vulnerability assessment via OWASP methodologies.
+                └ Vulnerability assessments &amp; basic penetration tests on web apps and systems with Burp Suite, Nmap, and OWASP methodology.
               </span>
             </div>
             <div className="term-line">
               <span className="term-highlight">02. SarthiBus</span> (Aug 2025 – Dec 2025 · <span className="term-highlight">5 Months</span>) — Bug Hunter
               <br />
               <span className="text-muted">
-                └ Discovered financial logic flaw, coordinated patch release, awarded recognition certificate.
+                └ Reported financial tampering vulnerability, helped implement fixes, awarded Certificate of Appreciation.
               </span>
             </div>
             <div className="term-line">
-              <span className="term-highlight">03. CodTech</span> (Jan 2025 – Mar 2025 · <span className="term-highlight">3 Months</span>) — Ethical Hacking Intern
+              <span className="term-highlight">03. CodTech</span> (Jan 2025 – Mar 2025 · <span className="term-highlight">3 Months</span>) — Cybersecurity and Ethical Hacking Intern
               <br />
               <span className="text-muted">
-                └ Built file integrity monitoring daemon &amp; performed API security audits.
+                └ Built a file integrity checking system, ran pentests &amp; API audits, implemented real-time threat detection.
               </span>
             </div>
           </div>
@@ -213,7 +237,7 @@ export default function InteractiveTerminal() {
           <div className="term-output-block">
             <div className="term-subheading">COMPETITIVE CTFS &amp; PUBLISHED WRITEUPS:</div>
             <div className="term-line success">
-              🏅 <span className="term-highlight">Zero Trace CTF 2026 (HackCTF)</span> — 4TH PLACE OVERALL
+              🏅 <span className="term-highlight">Zero Trace CTF 2026 (Hacklido, Team Cyber Devil)</span> — 4TH PLACE OVERALL
               <br />
               <span className="text-muted">
                 └ 18 Solves (Web, Pwn, Crypto, Forensics, OSINT). Repo: <a href="https://github.com/DHRUV-MULANI/zero-trace-ctf-writeups" target="_blank" rel="noreferrer" className="term-link">github.com/DHRUV-MULANI/zero-trace-ctf-writeups</a>
@@ -247,7 +271,10 @@ export default function InteractiveTerminal() {
               EMAIL: <a href="mailto:dhruvmulani.work@gmail.com" className="term-link">dhruvmulani.work@gmail.com</a>
             </div>
             <div className="term-line">
-              LOCATION: <span className="term-highlight">Ahmedabad, India (UTC+5:30)</span>
+              PHONE: <a href="tel:+918758821755" className="term-link">+91 8758821755</a>
+            </div>
+            <div className="term-line">
+              LOCATION: <span className="term-highlight">Ahmedabad, Gujarat, India (UTC+5:30)</span>
             </div>
             <div className="term-line">
               DISPATCH: <span className="term-highlight">Direct Encrypted Transmission &lt;24h SLA</span>
@@ -256,7 +283,10 @@ export default function InteractiveTerminal() {
               LINKEDIN: <a href="https://linkedin.com/in/dhruv-mulani" target="_blank" rel="noreferrer" className="term-link">linkedin.com/in/dhruv-mulani</a>
             </div>
             <div className="term-line">
-              GITHUB: <a href="https://github.com/dhruv-mulani" target="_blank" rel="noreferrer" className="term-link">github.com/dhruv-mulani</a>
+              GITHUB: <a href="https://github.com/DHRUV-MULANI" target="_blank" rel="noreferrer" className="term-link">github.com/DHRUV-MULANI</a>
+            </div>
+            <div className="term-line">
+              WEBSITE: <a href="https://dhruvmulani.com" target="_blank" rel="noreferrer" className="term-link">dhruvmulani.com</a>
             </div>
           </div>
         )
@@ -372,7 +402,7 @@ export default function InteractiveTerminal() {
       <div className="terminal-chips-bar">
         <span className="chips-hint">QUICK EXEC:</span>
         <div className="chips-scroll">
-          {['whoami', 'skills', 'ctf', 'cve', 'exp', 'thm', 'contact', 'help', 'clear'].map((c) => (
+          {['whoami', 'skills', 'projects', 'ctf', 'cve', 'exp', 'thm', 'contact', 'help', 'clear'].map((c) => (
             <button
               key={c}
               onClick={() => executeCommand(c)}

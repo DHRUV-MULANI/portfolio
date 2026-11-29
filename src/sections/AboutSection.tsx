@@ -53,7 +53,7 @@ export default function AboutSection() {
                 <div className="dossier-pills-row">
                   <span className="dossier-pill">VAPT</span>
                   <span className="dossier-pill">Bug Bounty</span>
-                  <span className="dossier-pill">AI Automation</span>
+                  <span className="dossier-pill">Python Automation</span>
                 </div>
               </div>
             </div>
@@ -72,12 +72,10 @@ export default function AboutSection() {
             <Reveal delay={0.2}>
               <div className="about-text-paragraphs">
                 <p>
-                  I am a cybersecurity practitioner working at the crossroads of{' '}
-                  <strong>offensive security</strong>, <strong>vulnerability research</strong>, and{' '}
-                  <strong>AI-assisted security automation</strong>. Rather than treating security as an afterthought or checklist, I approach codebases and network protocols with an adversarial mindset: seeking out logic flaws, parameter tampering vectors, and authentication bypasses that automated scanners frequently overlook.
+                  I'm a final-year <strong>Computer Engineering student at IITRAM, Ahmedabad</strong>, graduating 2027, focused on <strong>VAPT</strong>, <strong>bug bounty</strong>, and <strong>CTFs</strong>. Across three hands-on security roles I have tested web applications and APIs with Burp Suite, Nmap, and OWASP methodology — looking for the logic flaws and parameter tampering that scanners miss.
                 </p>
                 <p>
-                  Currently in my final year pursuing a <strong>Bachelor of Engineering in Computer Engineering at IITRAM, Ahmedabad</strong>, I pair rigorous academic training in operating systems, networks, and low-level cryptography with live offensive testing in the field.
+                  I reported a financial tampering vulnerability at SarthiBus, won the Cyber Shadez'26 bug bounty, and placed 4th at Zero Trace CTF 2026. Alongside coursework in operating systems, networks, cryptography, forensics, and web security, I build <strong>Python security tools and automation</strong> for repeatable offensive workflows.
                 </p>
               </div>
             </Reveal>
@@ -101,7 +99,7 @@ export default function AboutSection() {
                     <span className="principle-title">Bespoke Tooling</span>
                   </div>
                   <p className="principle-desc">
-                    Writing custom Python, Bash, and Docker automation to eliminate repetitive recon and streamline zero-day discovery.
+                    Building Python security tools and automation for recon, log analysis, tunnels, and repeatable offensive workflows.
                   </p>
                 </div>
 
