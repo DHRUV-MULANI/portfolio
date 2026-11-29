@@ -117,6 +117,82 @@
     }
 
     /* ============================================================ */
+    /* IN-PAGE PDF VIEWER (NON-PRINTING) */
+    /* ============================================================ */
+    .pdf-viewer-panel {
+      display: none;
+      max-width: 210mm;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      scroll-margin-top: 84px;
+    }
+
+    .pdf-viewer-panel.is-open {
+      display: block;
+    }
+
+    .pdf-viewer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      padding: 10px 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .pdf-viewer-title {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .pdf-viewer-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pdf-viewer-link {
+      color: var(--color-accent-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .pdf-viewer-link:hover {
+      text-decoration: underline;
+    }
+
+    .pdf-viewer-close {
+      padding: 4px 10px;
+      font: inherit;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      background: var(--color-bg-light);
+      border: 1px solid var(--color-border);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .pdf-viewer-close:hover {
+      color: var(--color-primary);
+      background: #E2E8F0;
+    }
+
+    .pdf-viewer-frame {
+      display: block;
+      width: 100%;
+      height: min(78vh, 1000px);
+      background: #E2E8F0;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+    }
+
+    /* ============================================================ */
     /* 1-PAGE RESUME PAPER CANVAS */
     /* ============================================================ */
     .resume-wrapper {
@@ -392,6 +468,11 @@
         display: none !important;
       }
 
+      .pdf-viewer-panel,
+      .pdf-viewer-panel.is-open {
+        display: none !important;
+      }
+
       .resume-wrapper {
         max-width: 100% !important;
         margin: 0 !important;
@@ -433,6 +514,10 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
         <span>Print / Save PDF (1-Page)</span>
       </button>
+      <button id="view-pdf-btn" type="button" class="btn-action btn-secondary" title="View the PDF inside this page" aria-expanded="false" aria-controls="pdf-viewer-panel">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>View PDF</span>
+      </button>
       <a href="/Dhruv_Mulani_Resume.pdf" download="Dhruv_Mulani_Resume.pdf" class="btn-action btn-secondary" title="Download direct PDF file">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         <span>Download PDF</span>
@@ -442,6 +527,18 @@
       </a>
     </div>
   </header>
+
+  <!-- In-Page PDF Viewer (hidden in print) -->
+  <section id="pdf-viewer-panel" class="pdf-viewer-panel no-print" aria-hidden="true" aria-label="PDF preview">
+    <div class="pdf-viewer-bar">
+      <span class="pdf-viewer-title">PDF PREVIEW</span>
+      <div class="pdf-viewer-tools">
+        <a href="/Dhruv_Mulani_Resume.pdf" target="_blank" rel="noreferrer" class="pdf-viewer-link">Open in new tab</a>
+        <button id="close-pdf-btn" type="button" class="pdf-viewer-close">Close</button>
+      </div>
+    </div>
+    <iframe class="pdf-viewer-frame" src="/Dhruv_Mulani_Resume.pdf#view=FitH" title="Dhruv Mulani Resume PDF"></iframe>
+  </section>
 
   <!-- Printable 1-Page Resume Canvas -->
   <main class="resume-wrapper">
@@ -659,6 +756,39 @@
 
     </article>
   </main>
+
+  <script>
+    (function () {
+      var panel = document.getElementById('pdf-viewer-panel');
+      var openButton = document.getElementById('view-pdf-btn');
+      var closeButton = document.getElementById('close-pdf-btn');
+
+      function setPdfViewer(open) {
+        panel.classList.toggle('is-open', open);
+        panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        openButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      openButton.addEventListener('click', function () {
+        setPdfViewer(!panel.classList.contains('is-open'));
+      });
+
+      closeButton.addEventListener('click', function () {
+        setPdfViewer(false);
+        openButton.focus();
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && panel.classList.contains('is-open')) {
+          setPdfViewer(false);
+          openButton.focus();
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>
