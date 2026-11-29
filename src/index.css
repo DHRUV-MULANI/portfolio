@@ -410,31 +410,31 @@ body {
   isolation: isolate;
 }
 
-/* Banner as a layered background: purple gradient + user image, tinted and
-   darkened so the real text above stays readable. */
+/* Banner as a layered background. Kept bright enough to actually read as an
+   image; darkness is concentrated only behind the left-hand text column. */
 .hero-banner-backdrop {
   position: absolute;
   inset: 0;
   z-index: -2;
   background-image:
-    linear-gradient(180deg, rgba(14, 10, 28, 0.72) 0%, rgba(8, 10, 16, 0.92) 55%, var(--bg-deep) 100%),
+    linear-gradient(180deg, rgba(12, 8, 26, 0.3) 0%, rgba(8, 10, 16, 0.5) 62%, var(--bg-deep) 100%),
     url('/portfolio-banner.png');
   background-size: cover, cover;
-  background-position: center, right center;
+  background-position: center, center;
   background-repeat: no-repeat;
-  opacity: 0.55;
-  filter: saturate(1.35) hue-rotate(8deg);
+  opacity: 0.9;
+  filter: saturate(1.25);
   pointer-events: none;
 }
 
-/* Extra readability veil so no banner text clashes with live text */
+/* Text-side veil only — the right side shows the banner clearly */
 .hero-banner-veil {
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(circle at 18% 55%, rgba(24, 10, 48, 0.55) 0%, transparent 60%),
-    linear-gradient(90deg, rgba(8, 10, 16, 0.94) 0%, rgba(8, 10, 16, 0.72) 40%, rgba(8, 10, 16, 0.2) 75%);
+    radial-gradient(circle at 16% 52%, rgba(24, 10, 48, 0.3) 0%, transparent 55%),
+    linear-gradient(90deg, rgba(8, 10, 16, 0.82) 0%, rgba(8, 10, 16, 0.48) 40%, rgba(8, 10, 16, 0.06) 78%);
   pointer-events: none;
 }
 
@@ -3393,11 +3393,11 @@ body {
   .hero-banner-backdrop {
     background-size: cover, 100% auto;
     background-position: center, top center;
-    opacity: 0.45;
+    opacity: 0.8;
   }
 
   .hero-banner-veil {
-    background: linear-gradient(180deg, rgba(8, 10, 16, 0.7) 0%, rgba(8, 10, 16, 0.92) 50%, var(--bg-deep) 100%);
+    background: linear-gradient(180deg, rgba(8, 10, 16, 0.55) 0%, rgba(8, 10, 16, 0.78) 45%, var(--bg-deep) 100%);
   }
 
   .hero-visual-frame {
