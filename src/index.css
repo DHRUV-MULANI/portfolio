@@ -398,29 +398,6 @@ body {
 }
 
 /* ============================================================
-   IDENTITY BANNER (USER-SUPPLIED IMAGE)
-   ============================================================ */
-.identity-banner-section {
-  padding-top: 88px;
-  padding-bottom: 8px;
-}
-
-.identity-banner-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-solid);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-}
-
-@media (max-width: 640px) {
-  .identity-banner-section {
-    padding-top: 76px;
-  }
-}
-
-/* ============================================================
    HERO SECTION (BALANCED, CLEAN & PROFESSIONAL)
    ============================================================ */
 .hero-editorial {
@@ -430,6 +407,124 @@ body {
   align-items: center;
   padding-top: 100px;
   padding-bottom: 50px;
+  isolation: isolate;
+}
+
+/* Banner as a layered background: purple gradient + user image, tinted and
+   darkened so the real text above stays readable. */
+.hero-banner-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(180deg, rgba(14, 10, 28, 0.72) 0%, rgba(8, 10, 16, 0.92) 55%, var(--bg-deep) 100%),
+    url('/portfolio-banner.png');
+  background-size: cover, cover;
+  background-position: center, right center;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+  filter: saturate(1.35) hue-rotate(8deg);
+  pointer-events: none;
+}
+
+/* Extra readability veil so no banner text clashes with live text */
+.hero-banner-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 18% 55%, rgba(24, 10, 48, 0.55) 0%, transparent 60%),
+    linear-gradient(90deg, rgba(8, 10, 16, 0.94) 0%, rgba(8, 10, 16, 0.72) 40%, rgba(8, 10, 16, 0.2) 75%);
+  pointer-events: none;
+}
+
+/* Live, selectable banner text rebuilt as real HTML */
+.hero-welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c6a7ff;
+  background: rgba(30, 18, 58, 0.6);
+  border: 1px solid rgba(167, 110, 255, 0.35);
+  border-radius: var(--radius-xs);
+  padding: 6px 12px;
+  margin-bottom: 18px;
+}
+
+.hero-welcome-badge .badge-prompt {
+  color: var(--accent-radar);
+}
+
+.hero-display-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4rem, 10vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  margin-bottom: 14px;
+}
+
+.hero-display-title .brand-dh {
+  color: #b98bff;
+}
+
+.hero-display-title .brand-ruvvv {
+  color: var(--text-pure);
+}
+
+.hero-display-title .brand-py {
+  color: var(--accent-radar);
+}
+
+.hero-identity-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+}
+
+.identity-name {
+  color: var(--text-pure);
+}
+
+.identity-sep {
+  color: #b98bff;
+}
+
+.hero-fullname-line {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 26px;
+}
+
+.hero-role-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.hero-role-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: #d5c2ff;
+  background: rgba(45, 24, 84, 0.55);
+  border: 1px solid rgba(167, 110, 255, 0.3);
+  border-radius: 999px;
+  padding: 6px 11px;
 }
 
 .hero-ambient-glow {
@@ -746,10 +841,48 @@ body {
   color: var(--accent-radar);
 }
 
+.bar-tag {
+  color: #c6a7ff;
+}
+
 .frame-canvas-area {
   flex: 1;
   width: 100%;
   position: relative;
+}
+
+/* Passport-size portrait layered into the 3D frame */
+.hero-portrait-card {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 118px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  background: rgba(8, 10, 16, 0.88);
+  border: 1px solid rgba(167, 110, 255, 0.45);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.hero-portrait-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: var(--radius-xs);
+  display: block;
+}
+
+.hero-portrait-card span {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--text-muted);
 }
 
 .canvas-fallback-loader {

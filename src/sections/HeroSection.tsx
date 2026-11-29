@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Terminal, MapPin, ShieldCheck, Download } from 'lucide-react'
+import { ArrowRight, Terminal, MapPin, ShieldCheck, Download, Shield, Code2, Cpu } from 'lucide-react'
 import { personal } from '../data/portfolio'
 
 const HeroScene = lazy(() => import('../components/HeroScene'))
@@ -18,9 +18,18 @@ const variants = {
   },
 }
 
+const roles = [
+  { icon: Shield, label: 'Cybersecurity' },
+  { icon: Code2, label: 'Development' },
+  { icon: Cpu, label: 'Tech & Innovation' },
+]
+
 export default function HeroSection() {
   return (
     <section id="hero" className="hero-editorial">
+      {/* Dark-purple portfolio banner used as a layered background, not a raw image */}
+      <div className="hero-banner-backdrop" aria-hidden="true" />
+      <div className="hero-banner-veil" aria-hidden="true" />
       <div className="hero-ambient-glow" aria-hidden="true" />
 
       <div className="container">
@@ -32,14 +41,10 @@ export default function HeroSection() {
             initial="hidden"
             animate="show"
           >
-            {/* Python Execution Badge */}
-            <motion.div className="hero-exec-badge" variants={variants.item}>
+            {/* Banner welcome line */}
+            <motion.div className="hero-welcome-badge" variants={variants.item}>
               <span className="badge-prompt">&gt;</span>
-              <span className="badge-cmd">python3</span>
-              <span className="badge-file">
-                <span className="brand-dh">DH</span>ruvvv<span className="brand-py">.py</span>
-              </span>
-              <span className="badge-status">--mode=offensive</span>
+              <span>WELCOME TO MY PORTFOLIO</span>
             </motion.div>
 
             {/* Main Title: DHruvvv.py with DH in distinct color */}
@@ -49,11 +54,15 @@ export default function HeroSection() {
               <span className="brand-py">.py</span>
             </motion.h1>
 
-            {/* Real Name & Professional Title */}
+            {/* Roles & full name from the banner */}
             <motion.div className="hero-identity-line" variants={variants.item}>
               <span className="identity-name">Dhruv Mulani</span>
               <span className="identity-sep">/</span>
-              <span className="identity-role">Cybersecurity Researcher &amp; Security Engineer</span>
+              <span className="identity-role">Cybersecurity Enthusiast · Developer · Problem Solver</span>
+            </motion.div>
+
+            <motion.div className="hero-fullname-line" variants={variants.item}>
+              Dhruvkumar Rameshbhai Mulani
             </motion.div>
 
             {/* Core Philosophy Statement */}
@@ -62,8 +71,20 @@ export default function HeroSection() {
                 I hack systems to <em>secure them.</em>
               </div>
               <p className="statement-body">
-                Final-year Computer Engineering student at IITRAM specializing in <strong>vulnerability research</strong>, <strong>penetration testing (VAPT)</strong>, <strong>bug bounty</strong>, and <strong>Python security automation</strong>.
+                Exploring the digital world, one exploit, one project at a time — through{' '}
+                <strong>vulnerability research</strong>, <strong>VAPT</strong>, <strong>bug bounty</strong>, and{' '}
+                <strong>Python security automation</strong>.
               </p>
+            </motion.div>
+
+            {/* Banner role chips */}
+            <motion.div className="hero-role-chips" variants={variants.item}>
+              {roles.map(({ icon: Icon, label }) => (
+                <span key={label} className="hero-role-chip">
+                  <Icon size={12} />
+                  {label}
+                </span>
+              ))}
             </motion.div>
 
             {/* Call to Actions */}
@@ -136,7 +157,7 @@ export default function HeroSection() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Clean Interactive 3D Visual */}
+          {/* Right Column: Interactive 3D Visual + Portrait */}
           <div className="hero-visual-column">
             <div className="hero-visual-frame">
               <div className="frame-clean-bar">
@@ -158,6 +179,12 @@ export default function HeroSection() {
                 >
                   <HeroScene />
                 </Suspense>
+              </div>
+
+              {/* Passport-size portrait from me.png */}
+              <div className="hero-portrait-card">
+                <img src="/me.png" alt="Dhruvkumar Rameshbhai Mulani" />
+                <span>Dhruvkumar Rameshbhai Mulani</span>
               </div>
             </div>
           </div>
